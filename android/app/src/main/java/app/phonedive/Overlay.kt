@@ -120,13 +120,13 @@ class Overlay(private val svc: AgentService) {
         wm.addView(canvasView, full)
         val (_, h) = svc.screen.size()
         pillParams = WindowManager.LayoutParams(
-            dp(PILL_H + 12f).toInt(), dp(PILL_H).toInt(), WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+            dp(ORB_SIZE_DP).toInt(), dp(ORB_SIZE_DP).toInt(), WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.END
-            x = dp(10f).toInt()
+            x = dp(2f).toInt()
             y = (h * 0.62f).toInt()
             layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
             setFitInsetsTypes(0)
@@ -195,6 +195,7 @@ class Overlay(private val svc: AgentService) {
 
     @SuppressLint("ClickableViewAccessibility")
     fun showAnswer(text: String, anchorBounds: Rect? = null, onFollowUp: (String) -> Unit) = main.post {
+        NovaOrbHost.onReply(text)
         val displayMode = svc.prefs.outputDisplay
         if (OutputDisplay.showsNotification(displayMode)) {
             postReplyNotification(text)
@@ -1056,7 +1057,17 @@ class Overlay(private val svc: AgentService) {
             // 8. Smooth Status Capsule Pill (drawn in fixed full-screen layer -> zero resize jump!)
             if (shown && pill.width > 0) {
                 pill.getLocationOnScreen(pillAt)
-                pill.drawInto(canvas, (pillAt[0] + pill.width).toFloat(), pillAt[1].toFloat())
+                // Nova: the floating control is the orb, not a pill.
+                NovaOrbPainter.draw(
+                    canvas,
+                    pillAt[0] + pill.width / 2f,
+                    pillAt[1] + pill.height / 2f,
+                    dp(ORB_RADIUS_DP),
+                    NovaOrbHost.current,
+                    pill.target,
+                    now / 1000f,
+                )
+                again = true
             }
             if (again) postInvalidateOnAnimation()
         }
@@ -1287,6 +1298,9 @@ class Overlay(private val svc: AgentService) {
 
     private companion object {
         const val PILL_H = 44f
+        /** The floating orb's touch window, and the radius drawn inside it. */
+        const val ORB_SIZE_DP = 88f
+        const val ORB_RADIUS_DP = 30f
         const val ANIM_MS = 240L
         const val MIN_DWELL_MS = 280L
         const val CURSOR_W_DP = 40f
