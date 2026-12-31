@@ -2,6 +2,9 @@ name: Emulator screenshots
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/screens.yml"
 
 permissions:
   contents: write
