@@ -10,6 +10,7 @@ import android.view.Gravity
 import android.widget.FrameLayout
 import android.widget.TextView
 import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.sin
 
 /**
