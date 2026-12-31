@@ -77,20 +77,28 @@ jobs:
             adb shell settings get secure enabled_accessibility_services || true
             adb shell dumpsys accessibility | grep -i -E "app.nova|enabled" | head -10 || true
             mkdir -p shots
-            # The orb is a debug-only preview activity, so the states are captured directly.
-            for st in idle listening thinking speaking; do
-              adb shell am start -n app.nova/app.phonedive.OrbPreviewActivity --es state $st
-              sleep 6
-              adb exec-out screencap -p > shots/orb-$st.png
-            done
+            # One continuous recording of the flow.
+            adb shell screenrecord --time-limit 50 --bit-rate 6000000 --size 540x1170 /sdcard/nova-demo.mp4 &
+            sleep 3
             adb shell am start -n app.nova/app.phonedive.MainActivity
-            sleep 10
+            sleep 8
             adb exec-out screencap -p > shots/01-hub.png
             adb shell am broadcast -a app.phonedive.WIDGET_TAP -n app.nova/app.phonedive.PhoneDiveWidget || true
-            sleep 6
+            sleep 8
             adb exec-out screencap -p > shots/02-after-start.png
-            adb shell dumpsys window windows | grep -i -E "overlay|nova" | head -20 || true
-            adb logcat -d | grep -i -E "session started|AgentService|SessionFault|Nova" | tail -40 || true
+            for st in listening thinking speaking; do
+              adb shell am start -n app.nova/app.phonedive.OrbPreviewActivity --es state $st
+              sleep 5
+              adb exec-out screencap -p > shots/orb-$st.png
+            done
+            adb shell am start -n app.nova/app.phonedive.OrbPreviewActivity --es state idle
+            sleep 3
+            adb exec-out screencap -p > shots/orb-idle.png
+            adb shell pkill -INT screenrecord || true
+            sleep 3
+            adb pull /sdcard/nova-demo.mp4 shots/nova-demo.mp4 || true
+            ls -l shots || true
+            adb logcat -d | grep -i -E "session started|AgentService|SessionFault" | tail -30 || true
             adb shell am force-stop app.nova || true
 
       - name: Upload screenshots
@@ -106,4 +114,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.15
-          files: shots/*.png
+          files: |
+            shots/*.png
+            shots/*.mp4
