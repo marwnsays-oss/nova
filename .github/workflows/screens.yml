@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   shots:
@@ -77,3 +77,10 @@ jobs:
           name: nova-screenshots
           path: shots/*.png
           if-no-files-found: warn
+
+      - name: Attach screenshots to the release
+        if: always()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.13
+          files: shots/*.png
