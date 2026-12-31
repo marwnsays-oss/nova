@@ -77,16 +77,18 @@ jobs:
             adb shell settings get secure enabled_accessibility_services || true
             adb shell dumpsys accessibility | grep -i -E "app.nova|enabled" | head -10 || true
             mkdir -p shots
+            # The orb is a debug-only preview activity, so the states are captured directly.
+            for st in idle listening thinking speaking; do
+              adb shell am start -n app.nova/app.phonedive.OrbPreviewActivity --es state $st
+              sleep 6
+              adb exec-out screencap -p > shots/orb-$st.png
+            done
             adb shell am start -n app.nova/app.phonedive.MainActivity
-            sleep 12
+            sleep 10
             adb exec-out screencap -p > shots/01-hub.png
             adb shell am broadcast -a app.phonedive.WIDGET_TAP -n app.nova/app.phonedive.PhoneDiveWidget || true
-            sleep 5
-            adb exec-out screencap -p > shots/02-orb-start.png
             sleep 6
-            adb exec-out screencap -p > shots/03-orb-listening.png
-            sleep 6
-            adb exec-out screencap -p > shots/04-orb-later.png
+            adb exec-out screencap -p > shots/02-after-start.png
             adb shell dumpsys window windows | grep -i -E "overlay|nova" | head -20 || true
             adb logcat -d | grep -i -E "session started|AgentService|SessionFault|Nova" | tail -40 || true
             adb shell am force-stop app.nova || true
