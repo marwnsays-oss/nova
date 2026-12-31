@@ -76,6 +76,7 @@ class TtsEngine(private val context: Context, private val prefs: Prefs) {
         main.post {
             stop()
             speaking = true
+            NovaOrbHost.onSpeaking(true)
             onDone = after
             speakSystem(text)
         }
@@ -89,6 +90,7 @@ class TtsEngine(private val context: Context, private val prefs: Prefs) {
         }
         stop()
         speaking = true
+        NovaOrbHost.onSpeaking(true)
         onDone = after
         val useGemini = (mode == "gemini_tts" || (force && prefs.geminiKey != null)) && !prefs.geminiKey.isNullOrBlank()
         if (useGemini) {
@@ -106,6 +108,7 @@ class TtsEngine(private val context: Context, private val prefs: Prefs) {
         runCatching { activeTrack?.stop(); activeTrack?.release() }; activeTrack = null
         runCatching { sysTts?.stop() }
         speaking = false
+        NovaOrbHost.onSpeaking(false)
         onDone = null
     }
 
@@ -119,6 +122,7 @@ class TtsEngine(private val context: Context, private val prefs: Prefs) {
         main.post {
             if (!speaking) return@post
             speaking = false
+            NovaOrbHost.onSpeaking(false)
             val cb = onDone; onDone = null
             cb?.invoke()
         }
