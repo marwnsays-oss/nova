@@ -46,6 +46,7 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -138,6 +139,38 @@ class MainActivity : Activity() {
     private lateinit var advancedBody: LinearLayout
     private lateinit var advancedToggle: TextView
     private var showingSettings = false
+
+    // ---- Nova orb: the voice circle the user talks to ----
+    private var novaOrb: NovaOrbView? = null
+    private var novaOrbMini: NovaOrbView? = null
+
+    /** Follows the session so the big orb rises from the bottom while Nova listens, thinks or speaks. */
+    private val novaOrbStateListener: (NovaOrbView.OrbState) -> Unit = { state ->
+        novaOrbMini?.state = state
+        val orb = novaOrb
+        if (orb != null) {
+            orb.state = state
+            val active = state != NovaOrbView.OrbState.IDLE && !showingSettings
+            if (active) {
+                if (orb.visibility != View.VISIBLE) {
+                    orb.visibility = View.VISIBLE
+                    orb.alpha = 0f
+                    orb.translationY = dp(170f).toFloat()
+                }
+                orb.animate().alpha(1f).translationY(0f).setDuration(260L).start()
+            } else {
+                orb.animate().alpha(0f).translationY(dp(170f).toFloat()).setDuration(200L)
+                    .withEndAction { if (orb.state == NovaOrbView.OrbState.IDLE) orb.visibility = View.INVISIBLE }
+                    .start()
+            }
+        }
+    }
+
+    /** Microphone energy straight into the orb, so it ripples while the user talks. */
+    private val novaOrbLevelListener: (Float) -> Unit = { level ->
+        novaOrb?.inputLevel = level
+        novaOrbMini?.inputLevel = level
+    }
     private var showingAbout = false
     private var pendingStartAfterMicGrant = false
     private var micBlocked = false
@@ -393,6 +426,14 @@ class MainActivity : Activity() {
         quickInput.setOnEditorActionListener { _, id, _ ->
             if (id == EditorInfo.IME_ACTION_GO || id == EditorInfo.IME_ACTION_DONE) { runBtn.performClick(); true } else false
         }
+        val miniOrb = NovaOrbView(this).apply {
+            setColors(DivePalette.SKY_BLUE, DivePalette.SKY_CYAN, DivePalette.SKY_DEEP)
+            contentDescription = getString(R.string.nova_orb_hint)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
+            setOnClickListener { handleStartOrStopTap() }
+        }
+        novaOrbMini = miniOrb
+        runWrap.addView(miniOrb, LinearLayout.LayoutParams(dp(34f), dp(34f)).apply { marginEnd = dp(4f) })
         runWrap.addView(quickInput, LinearLayout.LayoutParams(0, -2, 1f))
         runWrap.addView(runBtn, LinearLayout.LayoutParams(dp(44f), dp(44f)))
         dock.addView(runWrap, LinearLayout.LayoutParams(-1, -2).apply { marginStart = dp(16f); marginEnd = dp(16f) })
@@ -807,7 +848,30 @@ class MainActivity : Activity() {
             v.setPadding(0, bars.top, 0, maxOf(bars.bottom, keyboard))
             insets
         }
-        setContentView(frame)
+        // The orb floats above the whole screen, anchored to the bottom edge.
+        val shell = FrameLayout(this).apply { addView(frame, FrameLayout.LayoutParams(-1, -1)) }
+        val orbLayer = FrameLayout(this).apply {
+            isClickable = false
+            isFocusable = false
+            clipChildren = false
+            setPadding(0, 0, 0, dp(88f))
+        }
+        val orb = NovaOrbView(this).apply {
+            setColors(DivePalette.SKY_BLUE, DivePalette.SKY_CYAN, DivePalette.SKY_DEEP)
+            contentDescription = getString(R.string.nova_orb_hint)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
+            visibility = View.INVISIBLE
+            alpha = 0f
+            translationY = dp(170f).toFloat()
+            setOnClickListener { handleStartOrStopTap() }
+        }
+        orbLayer.addView(
+            orb,
+            FrameLayout.LayoutParams(dp(176f), dp(176f), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL),
+        )
+        shell.addView(orbLayer, FrameLayout.LayoutParams(-1, -1))
+        novaOrb = orb
+        setContentView(shell)
         setSettingsVisible(showingSettings, sync = false)
     }
 
@@ -884,6 +948,18 @@ class MainActivity : Activity() {
         }
         page.addView(linksCard, lp(bottom = 16))
 
+        page.addView(sectionLabel(getString(R.string.about_fork_title)), lp(bottom = 8))
+        val forkCard = card()
+        forkCard.addView(setupDetail(getString(R.string.about_fork_body)), lp(bottom = 12))
+        forkCard.addView(TextView(this).apply {
+            text = getString(R.string.about_orb_title)
+            textSize = 14.5f
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(textPrimary)
+        }, lp(bottom = 4))
+        forkCard.addView(setupDetail(getString(R.string.about_orb_body)))
+        page.addView(forkCard, lp(bottom = 16))
+
         page.addView(sectionLabel(getString(R.string.about_license_title)), lp(bottom = 8))
         val licenseCard = card()
         licenseCard.addView(setupDetail(getString(R.string.about_license_body)), lp(bottom = 10))
@@ -916,6 +992,7 @@ class MainActivity : Activity() {
         showingSettings = show
         if (!show) showingAbout = false
         skyDrawable.setCalmMode(show)
+        if (show) novaOrb?.visibility = View.INVISIBLE
         cockpitPage.visibility = if (show) View.GONE else View.VISIBLE
         settingsPage.visibility = if (show && !showingAbout) View.VISIBLE else View.GONE
         aboutPage.visibility = if (show && showingAbout) View.VISIBLE else View.GONE
@@ -1094,6 +1171,8 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         AgentService.onStateChanged = { runOnUiThread { refresh() } }
+        NovaOrbHost.addStateListener(novaOrbStateListener)
+        NovaOrbHost.addLevelListener(novaOrbLevelListener)
         memory.load()
         continueRestriction()
         refresh()
@@ -1102,6 +1181,8 @@ class MainActivity : Activity() {
 
     override fun onPause() {
         AgentService.onStateChanged = null
+        NovaOrbHost.removeStateListener(novaOrbStateListener)
+        NovaOrbHost.removeLevelListener(novaOrbLevelListener)
         super.onPause()
     }
 

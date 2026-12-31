@@ -681,6 +681,7 @@ class Overlay(private val svc: AgentService) {
     private val applyPending = Runnable { pending?.let { pending = null; lastChange = SystemClock.uptimeMillis(); pill.show(it, null) } }
 
     fun state(s: AgentState) = main.post {
+        NovaOrbHost.onAgentState(s)
         if ((pending ?: pill.state) == s) return@post
         pending = s
         main.removeCallbacks(applyPending)
@@ -690,7 +691,11 @@ class Overlay(private val svc: AgentService) {
     val state get() = pending ?: pill.state
 
     fun detail(text: String?) = main.post { if (pending == null) pill.show(pill.state, text?.take(24)) }
-    fun level(rms: Float) = main.post { pill.target = ((rms + 2f) / 12f).coerceIn(0f, 1f); canvasView.invalidate() }
+    fun level(rms: Float) = main.post {
+        pill.target = ((rms + 2f) / 12f).coerceIn(0f, 1f)
+        canvasView.invalidate()
+        NovaOrbHost.onLevel(rms)
+    }
     fun cursorTo(x: Float, y: Float, press: Boolean = false) = main.post { canvasView.flyTo(x, y, press) }
     fun ripple(x: Float, y: Float) = main.post { canvasView.ripple(x, y) }
     fun mark(x: Float, y: Float, label: String?) = main.post { canvasView.mark(x, y, label) }
