@@ -510,4 +510,7 @@
     <string name="about_fork_body">Nova is a fork of PhoneDive by Omar Altamimi (omartamimi.com, github.com/tamtom/phonedive), used under the GNU GPLv3 and its Section 7(b) attribution terms. The original credit and this licence notice stay in place.</string>
     <string name="about_orb_title">Voice orb component</string>
     <string name="about_orb_body">The animated voice orb comes from VoiceOrb by Mark Chu (github.com/Mark-Chu-19/voice-orb-android), used under the MIT License.</string>
+    <string name="nova_status_idle">Tap the orb to talk</string>
+    <string name="nova_status_speaking">Speaking</string>
+    <string name="nova_setup_needed">Finish setup</string>
 </resources>
