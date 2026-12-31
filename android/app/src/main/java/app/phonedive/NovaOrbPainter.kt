@@ -1,6 +1,9 @@
 package app.phonedive
 
+import android.content.Context
 import android.graphics.Canvas
+import android.graphics.RuntimeShader
+import android.os.Build
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
@@ -25,6 +28,20 @@ object NovaOrbPainter {
     private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val blobPath = Path()
 
+    // AGSL "Siri Wave" port (MIT, aaaa-zhen/glsl-playground). Used on Android 13 and newer;
+    // older phones keep the Canvas orb below.
+    private var siriSource: String? = null
+    private var siriShader: RuntimeShader? = null
+    private val siriPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    /** Loads the shader source once. Safe to call on every session start. */
+    fun prime(context: Context) {
+        if (siriSource != null) return
+        siriSource = runCatching {
+            context.resources.openRawResource(R.raw.nova_siri_wave).bufferedReader().use { it.readText() }
+        }.getOrNull()
+    }
+
     private const val CORE = 0xFF2F7BFF.toInt()
     private const val AURA = 0xFF3B82F6.toInt()
     private const val ACCENT = 0xFF9BD9FF.toInt()
@@ -43,6 +60,7 @@ object NovaOrbPainter {
         level: Float,
         t: Float,
     ) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && drawSiri(canvas, cx, cy, radius, state, level, t)) return
         val scale = when (state) {
             NovaOrbView.OrbState.IDLE -> 0.84f
             NovaOrbView.OrbState.LISTENING -> 1.00f
@@ -148,4 +166,42 @@ object NovaOrbPainter {
         (Color.green(color) * (1 - amount)).toInt(),
         (Color.blue(color) * (1 - amount)).toInt(),
     )
+
+    /**
+     * Draws the ported Siri Wave shader around the orb centre. Returns false when the shader is
+     * unavailable (older API level or a compile failure), so the caller can fall back.
+     */
+    private fun drawSiri(
+        canvas: Canvas,
+        cx: Float,
+        cy: Float,
+        radius: Float,
+        state: NovaOrbView.OrbState,
+        level: Float,
+        t: Float,
+    ): Boolean {
+        val source = siriSource ?: return false
+        val shader = siriShader ?: runCatching { RuntimeShader(source) }.getOrNull()?.also { siriShader = it }
+            ?: return false
+        val side = radius * 4.2f
+        // Listening tracks the microphone; the other states keep a calm glow.
+        val energy = when (state) {
+            NovaOrbView.OrbState.LISTENING -> level.coerceIn(0f, 1f)
+            NovaOrbView.OrbState.SPEAKING -> 0.35f + 0.25f * level.coerceIn(0f, 1f)
+            NovaOrbView.OrbState.THINKING -> 0.12f
+            NovaOrbView.OrbState.IDLE -> 0.04f
+        }
+        return runCatching {
+            shader.setFloatUniform("iResolution", side, side)
+            shader.setFloatUniform("iTime", t)
+            shader.setFloatUniform("uLevel", energy)
+            siriPaint.shader = shader
+            canvas.save()
+            canvas.translate(cx - side / 2f, cy - side / 2f)
+            canvas.drawRect(0f, 0f, side, side, siriPaint)
+            canvas.restore()
+            siriPaint.shader = null
+            true
+        }.getOrDefault(false)
+    }
 }
