@@ -64,29 +64,31 @@ jobs:
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             adb shell pm grant app.nova android.permission.RECORD_AUDIO || true
             adb shell pm grant app.nova android.permission.POST_NOTIFICATIONS || true
-            adb shell settings put secure enabled_accessibility_services app.nova/app.phonedive.AgentService || true
-            adb shell settings put secure accessibility_enabled 1 || true
             adb shell am force-stop app.nova
             adb push android/ci-preferences.xml /data/local/tmp/phonedive.xml
             adb shell "run-as app.nova mkdir -p shared_prefs" || true
             adb shell "run-as app.nova cp /data/local/tmp/phonedive.xml shared_prefs/phonedive.xml" || true
             adb shell "run-as app.nova cat shared_prefs/phonedive.xml" || true
+            # Enable the accessibility service AFTER the force-stop, or the binding is dropped.
+            adb shell settings put secure accessibility_enabled 0 || true
+            adb shell settings put secure enabled_accessibility_services app.nova/app.phonedive.AgentService || true
+            adb shell settings put secure accessibility_enabled 1 || true
+            sleep 3
+            adb shell settings get secure enabled_accessibility_services || true
+            adb shell dumpsys accessibility | grep -i -E "app.nova|enabled" | head -10 || true
             mkdir -p shots
             adb shell am start -n app.nova/app.phonedive.MainActivity
             sleep 12
             adb exec-out screencap -p > shots/01-hub.png
             adb shell am broadcast -a app.phonedive.WIDGET_TAP -n app.nova/app.phonedive.PhoneDiveWidget || true
-            sleep 4
-            adb exec-out screencap -p > shots/02-orb-start.png
             sleep 5
+            adb exec-out screencap -p > shots/02-orb-start.png
+            sleep 6
             adb exec-out screencap -p > shots/03-orb-listening.png
-            adb shell input tap 540 1500 || true
-            sleep 3
-            adb exec-out screencap -p > shots/04-tap-centre.png
-            sleep 4
-            adb exec-out screencap -p > shots/05-later.png
+            sleep 6
+            adb exec-out screencap -p > shots/04-orb-later.png
             adb shell dumpsys window windows | grep -i -E "overlay|nova" | head -20 || true
-            adb logcat -d | grep -i -E "session started|AgentService|SessionFault|nova" | tail -40 || true
+            adb logcat -d | grep -i -E "session started|AgentService|SessionFault|Nova" | tail -40 || true
             adb shell am force-stop app.nova || true
 
       - name: Upload screenshots
@@ -101,5 +103,5 @@ jobs:
         if: always()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.14
+          tag_name: v1.0.15
           files: shots/*.png
