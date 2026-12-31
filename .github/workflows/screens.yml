@@ -78,7 +78,7 @@ jobs:
             adb shell dumpsys accessibility | grep -i -E "app.nova|enabled" | head -10 || true
             mkdir -p shots
             # One continuous recording of the flow.
-            adb shell screenrecord --time-limit 50 --bit-rate 6000000 --size 540x1170 /sdcard/nova-demo.mp4 &
+            adb shell "nohup screenrecord --time-limit 50 --bit-rate 6000000 --size 540x1170 /sdcard/nova-demo.mp4 >/dev/null 2>&1 &"
             sleep 3
             adb shell am start -n app.nova/app.phonedive.MainActivity
             sleep 8
@@ -86,14 +86,19 @@ jobs:
             adb shell am broadcast -a app.phonedive.WIDGET_TAP -n app.nova/app.phonedive.PhoneDiveWidget || true
             sleep 8
             adb exec-out screencap -p > shots/02-after-start.png
-            for st in listening thinking speaking; do
-              adb shell am start -n app.nova/app.phonedive.OrbPreviewActivity --es state $st
-              sleep 5
-              adb exec-out screencap -p > shots/orb-$st.png
-            done
+            adb shell am start -n app.nova/app.phonedive.OrbPreviewActivity --es state listening
+            sleep 5
+            adb exec-out screencap -p > shots/orb-listening.png
+            adb shell am start -n app.nova/app.phonedive.OrbPreviewActivity --es state thinking
+            sleep 5
+            adb exec-out screencap -p > shots/orb-thinking.png
+            adb shell am start -n app.nova/app.phonedive.OrbPreviewActivity --es state speaking
+            sleep 5
+            adb exec-out screencap -p > shots/orb-speaking.png
             adb shell am start -n app.nova/app.phonedive.OrbPreviewActivity --es state idle
             sleep 3
             adb exec-out screencap -p > shots/orb-idle.png
+            sleep 12
             adb shell pkill -INT screenrecord || true
             sleep 3
             adb pull /sdcard/nova-demo.mp4 shots/nova-demo.mp4 || true
