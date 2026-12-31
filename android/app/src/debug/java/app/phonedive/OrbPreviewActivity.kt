@@ -57,12 +57,13 @@ class OrbPreviewActivity : Activity() {
                 intArrayOf(0xFF06090F.toInt(), 0xFF121C30.toInt(), 0xFF080D18.toInt()),
             )
         }
-        orb = NovaOrbView(this).apply {
+        val view = NovaOrbView(this).apply {
             setColors(0xFF2F7BFF.toInt(), 0xFF3B82F6.toInt(), 0xFF7FD0FF.toInt())
-            this.state = this@OrbPreviewActivity.state
+            state = this@OrbPreviewActivity.state
         }
+        orb = view
         val side = (resources.displayMetrics.widthPixels * 0.46f).toInt()
-        root.addView(orb, FrameLayout.LayoutParams(side, side, Gravity.CENTER))
+        root.addView(view, FrameLayout.LayoutParams(side, side, Gravity.CENTER))
         root.addView(TextView(this).apply {
             text = "orb preview: $requested"
             setTextColor(0xFF9FB4D0.toInt())
