@@ -1,16 +1,16 @@
 <resources>
-    <string name="app_name">PhoneDive</string>
-    <string name="service_name">تحكم PhoneDive</string>
-    <string name="service_description">يسمح لتطبيق PhoneDive بقراءة الشاشة والتقاط نوافذ التطبيقات والنقر والسحب والتمرير والكتابة عندما تطلب ذلك. لا يعمل شيء حتى تقوم بتشغيل PhoneDive.</string>
-    <string name="notif_service_name">ذاكرة PhoneDive</string>
-    <string name="text_action_label">اسأل PhoneDive</string>
+    <string name="app_name">نوفا</string>
+    <string name="service_name">تحكم نوفا</string>
+    <string name="service_description">يسمح لتطبيق نوفا بقراءة الشاشة والتقاط نوافذ التطبيقات والنقر والسحب والتمرير والكتابة عندما تطلب ذلك. لا يعمل شيء حتى تقوم بتشغيل نوفا.</string>
+    <string name="notif_service_name">ذاكرة نوفا</string>
+    <string name="text_action_label">اسأل نوفا</string>
 
     <!-- Status & Header -->
     <string name="status_active">نشط</string>
     <string name="status_ready">جاهز</string>
     <string name="status_setup">إعداد</string>
     <string name="hero_headline_ready">جاهز متى ما أردت</string>
-    <string name="hero_headline_active">PhoneDive يعمل الآن</string>
+    <string name="hero_headline_active">نوفا يعمل الآن</string>
     <string name="action_done">تم</string>
 
     <!-- Hero & Quick Run -->
@@ -23,13 +23,13 @@
     <string name="toast_enable_accessibility_first">فعّل إمكانية الوصول أولاً</string>
 
     <!-- Setup Wizard -->
-    <string name="setup_title">إعداد PhoneDive</string>
+    <string name="setup_title">إعداد نوفا</string>
     <string name="setup_step_of">الخطوة %1$d من %2$d</string>
     <string name="setup_step_mic">السماح بالميكروفون</string>
     <string name="setup_step_ai">اختر الذكاء الاصطناعي</string>
     <string name="setup_step_access">تفعيل التحكم بالهاتف</string>
-    <string name="setup_mic_desc">يستمع PhoneDive لأوامرك الصوتية.</string>
-    <string name="setup_mic_blocked_desc">الميكروفون متوقف لتطبيق PhoneDive. فعّله من إعدادات التطبيق.</string>
+    <string name="setup_mic_desc">يستمع نوفا لأوامرك الصوتية.</string>
+    <string name="setup_mic_blocked_desc">الميكروفون متوقف لتطبيق نوفا. فعّله من إعدادات التطبيق.</string>
     <string name="btn_allow_mic">السماح بالميكروفون</string>
     <string name="btn_open_app_settings">فتح إعدادات التطبيق</string>
     <string name="link_type_instead">الكتابة بدل التحدث</string>
@@ -39,18 +39,18 @@
     <string name="hint_paste_gemini_key">الصق مفتاح Gemini API</string>
     <string name="btn_save">حفظ</string>
     <string name="link_get_free_gemini_key">احصل على مفتاح مجاني من Google AI Studio ↗</string>
-    <string name="setup_access_desc">1. اضغط على «تحكم PhoneDive» وفعّل المفتاح.\n2. اضغط «سماح». سيفتح PhoneDive تلقائيًا.</string>
+    <string name="setup_access_desc">1. اضغط على «تحكم نوفا» وفعّل المفتاح.\n2. اضغط «سماح». سيفتح نوفا تلقائيًا.</string>
     <string name="btn_open_accessibility">فتح إعدادات إمكانية الوصول</string>
     <string name="setup_step_block">أزل التقييد</string>
-    <string name="setup_block_desc">يقيّد أندرويد التحكم بالهاتف لأن PhoneDive ليس من Google Play. افعل هذا أولًا، ولمرة واحدة فقط.</string>
-    <string name="setup_block_steps">1. اضغط على «تحكم PhoneDive».\n2. أغلق الرسالة وارجع إلى هنا.\n3. يفتح PhoneDive معلومات التطبيق. اضغط القائمة ⋮ في الأعلى.\n4. اضغط «%1$s». قد يطلب هاتفك بصمتك أو رمز PIN.</string>
+    <string name="setup_block_desc">يقيّد أندرويد التحكم بالهاتف لأن نوفا ليس من Google Play. افعل هذا أولًا، ولمرة واحدة فقط.</string>
+    <string name="setup_block_steps">1. اضغط على «تحكم نوفا».\n2. أغلق الرسالة وارجع إلى هنا.\n3. يفتح نوفا معلومات التطبيق. اضغط القائمة ⋮ في الأعلى.\n4. اضغط «%1$s». قد يطلب هاتفك بصمتك أو رمز PIN.</string>
     <string name="setup_block_menu">السماح بالإعدادات المحظورة</string>
-    <string name="setup_block_toast_tap">اضغط «تحكم PhoneDive»، وأغلق الرسالة، ثم ارجع.</string>
+    <string name="setup_block_toast_tap">اضغط «تحكم نوفا»، وأغلق الرسالة، ثم ارجع.</string>
     <string name="setup_block_toast_menu">اضغط القائمة ⋮ في الأعلى، ثم «%1$s».</string>
     <string name="setup_block_skip_tap">أنهيت 1 و2؟ افتح معلومات التطبيق</string>
     <string name="setup_block_again">ما زال مقيّدًا؟ أزل التقييد مرة أخرى</string>
     <string name="setup_picture_note">قد يختلف شكل هاتفك قليلًا.</string>
-    <string name="update_title">PhoneDive %1$s جاهز</string>
+    <string name="update_title">نوفا %1$s جاهز</string>
     <string name="update_desc">اضغط «تحديث»، ثم افتح الملف بعد تنزيله واضغط «تحديث» مرة أخرى. تبقى إعداداتك.</string>
     <string name="update_button">تحديث</string>
     <string name="update_none">لديك أحدث نسخة.</string>
@@ -66,11 +66,11 @@
     <string name="setup_ai_single_about">يعمل دون Skydive. تنطبق حدود خطتك.</string>
 
     <!-- Battery & Shortcut Tips -->
-    <string name="battery_tip_title">أبقِ PhoneDive يعمل في الخلفية</string>
+    <string name="battery_tip_title">أبقِ نوفا يعمل في الخلفية</string>
     <string name="battery_tip_desc">بعض الهواتف توقف التطبيقات في الخلفية لتوفير البطارية. اسمح باستخدام البطارية دون قيود لمنع ذلك.</string>
     <string name="btn_allow">سماح</string>
     <string name="btn_not_now">ليس الآن</string>
-    <string name="shortcut_tip_desc">أضف زر PhoneDive إلى الإعدادات السريعة (اسحب شريط الإشعارات ← تعديل) أو فعّله كمساعد افتراضي.</string>
+    <string name="shortcut_tip_desc">أضف زر نوفا إلى الإعدادات السريعة (اسحب شريط الإشعارات ← تعديل) أو فعّله كمساعد افتراضي.</string>
 
     <!-- Starter Chips -->
     <string name="starter_open_youtube">افتح يوتيوب</string>
@@ -131,7 +131,7 @@
     <string name="backup_auto">تلقائي (المزوّد التالي الجاهز)</string>
     <string name="backup_off">إيقاف</string>
     <string name="dialog_backup_provider_title">المزوّد الاحتياطي</string>
-    <string name="hint_backup_provider">إذا تعثّر النموذج الرئيسي قبل التنفيذ، يحوّل PhoneDive تلقائياً للاحتياطي.</string>
+    <string name="hint_backup_provider">إذا تعثّر النموذج الرئيسي قبل التنفيذ، يحوّل نوفا تلقائياً للاحتياطي.</string>
     <string name="switch_native_aec">إلغاء الصدى العتادي (AEC)</string>
     <string name="hint_native_aec">أندرويد 13+: تحدث أثناء تشغيل الفيديو أو الردود الصوتية بدون سماعات.</string>
     <string name="err_add_openrouter_key">أضف مفتاح OpenRouter في الإعدادات.</string>
@@ -295,7 +295,7 @@
     <string name="risk_send_message">إرسال الرسالة</string>
     <string name="risk_call_fmt">الاتصال بـ %1$s</string>
     <string name="toast_paused_in_settings">توقفت الخدمة مؤقتاً في الإعدادات وستعود تلقائياً.</string>
-    <string name="toast_turn_on_controls_first">فعّل تحكم PhoneDive أولاً.</string>
+    <string name="toast_turn_on_controls_first">فعّل تحكم نوفا أولاً.</string>
 
     <!-- Action Step Verbs -->
     <string name="step_tap">ضغط</string>
@@ -327,16 +327,16 @@
     <string name="step_with_target_fmt">%1$s «%2$s»</string>
 
     <!-- Foreground Notification, Tile, Widget & Voice -->
-    <string name="notif_channel_session">جلسة PhoneDive</string>
-    <string name="notif_listening_title">PhoneDive يستمع</string>
+    <string name="notif_channel_session">جلسة نوفا</string>
+    <string name="notif_listening_title">نوفا يستمع</string>
     <string name="notif_listening_text">تحدث في أي وقت. اضغط إنهاء للإيقاف.</string>
     <string name="notif_action_end">إنهاء</string>
     <string name="tile_set_up">إعداد</string>
     <string name="tile_active">نشط</string>
     <string name="tile_tap_to_talk">اضغط للتحدث</string>
-    <string name="widget_ask_phonedive">اسأل PhoneDive</string>
+    <string name="widget_ask_phonedive">اسأل نوفا</string>
     <string name="voice_gemini_failed">فشل التحويل الصوتي في Gemini. سيتم استخدام صوت النظام مؤقتاً.</string>
-    <string name="voice_mic_missing">صلاحية الميكروفون مفقودة. اسمح بالميكروفون في PhoneDive.</string>
+    <string name="voice_mic_missing">صلاحية الميكروفون مفقودة. اسمح بالميكروفون في نوفا.</string>
 
     <!-- Local Tools -->
     <string name="local_battery_fmt">البطارية %1$d%%</string>
@@ -372,7 +372,7 @@
     <string name="privacy_live">تتلقى OpenAI الشاشة المشتركة بما فيها الإشعارات الظاهرة والصوت الذي تشاركه. أوقف الجلسة قبل فتح محتوى خاص.</string>
     <string name="privacy_turn">قد يتلقى المزوّد المختار طلباتك ومحتوى الشاشة والإشعارات الظاهرة وصوتك عند مشاركته. أوقف الجلسة قبل فتح محتوى خاص.</string>
     <string name="setup_help">المساعدة والتشخيص</string>
-    <string name="setup_help_body">• رُفض الحساب أو وصل للحد؟ بدّل إلى مساعد آخر في الإعدادات.\n• توقفت مشاركة الشاشة؟ افتح قفل الهاتف وابدأ مجددًا.\n• تعذّر الصوت؟ اسمح بالميكروفون أو اختر الكتابة فقط.\n• لا تعمل النقرات؟ أعد تفعيل تحكم PhoneDive في إمكانية الوصول.</string>
+    <string name="setup_help_body">• رُفض الحساب أو وصل للحد؟ بدّل إلى مساعد آخر في الإعدادات.\n• توقفت مشاركة الشاشة؟ افتح قفل الهاتف وابدأ مجددًا.\n• تعذّر الصوت؟ اسمح بالميكروفون أو اختر الكتابة فقط.\n• لا تعمل النقرات؟ أعد تفعيل تحكم نوفا في إمكانية الوصول.</string>
     <string name="test_uncertain">تعذر التحقق من النقرة. أبقِ الهدف ظاهرًا وحاول مجددًا.</string>
     <string name="test_title">اختبر نقرة واحدة</string>
     <string name="test_note">أبقِ الهدف ظاهرًا. سينقر عليه التطبيق مرة واحدة على هذا الهاتف دون حساب ذكاء اصطناعي.</string>
@@ -409,7 +409,7 @@
     <string name="fault_pd62_title">الميكروفون غير متاح</string>
     <string name="fault_pd62_steps">انتقل إلى الكتابة فقط الآن أو فعّل الميكروفون في إعدادات التطبيق.</string>
     <string name="fault_pd63_title">تعذّر التحكم بالهاتف</string>
-    <string name="fault_pd63_steps">أعد تفعيل تحكم PhoneDive في إمكانية الوصول وكرّر اختبار النقر.</string>
+    <string name="fault_pd63_steps">أعد تفعيل تحكم نوفا في إمكانية الوصول وكرّر اختبار النقر.</string>
     <string name="fault_pd64_title">تعذر الاتصال بـ %1$s</string>
     <string name="fault_pd64_steps">تحقق من الإنترنت وحاول مجددًا أو بدّل المساعد.</string>
     <string name="fault_pd65_title">تم الوصول إلى حد %1$s</string>
@@ -429,7 +429,7 @@
     <string name="sheet_opening">جارٍ فتح تسجيل الدخول…</string>
     <string name="tile_tip">أضف زر بدء بضغطة واحدة</string>
     <string name="mic_smart_name">اضغط للتحدث</string>
-    <string name="mic_live_about">تحدّث في أي وقت. يبقى PhoneDive مستمعًا.</string>
+    <string name="mic_live_about">تحدّث في أي وقت. يبقى نوفا مستمعًا.</string>
     <string name="mic_smart_about">اضغط الكرة أو استمر بالضغط على خفض الصوت للتحدث.</string>
     <string name="mic_wake_about">قل «Hey Jarvis» للبدء.</string>
     <string name="mic_type_about">يبقى الميكروفون متوقفًا.</string>
@@ -446,7 +446,7 @@
     <string name="about_claude">يعمل عبر جسر Claude على حاسوبك.</string>
     <string name="sheet_use">استخدم %1$s</string>
     <string name="section_about">عن التطبيق</string>
-    <string name="about_title">عن PhoneDive</string>
+    <string name="about_title">عن نوفا</string>
     <string name="about_row_sub">عمر التميمي · omartamimi.com</string>
     <string name="about_creator_label">تطوير</string>
     <string name="about_creator_name">عمر التميمي</string>
@@ -465,7 +465,7 @@
 
     <!-- Issue #2: Output Display, AI Voice Mute, Custom Wake Word & Experimental 24h Memory -->
     <string name="notif_channel_replies">ردود المساعد</string>
-    <string name="notif_reply_title">PhoneDive</string>
+    <string name="notif_reply_title">نوفا</string>
     <string name="overlay_mode_wake_custom_fmt">الوضع: %1$s</string>
     <string name="overlay_chip_wake_custom">نداء</string>
     <string name="mic_wake_custom_short">نداء</string>
@@ -486,7 +486,7 @@
     <string name="output_hint_notification">إرسال الردود كإشعارات وإخفاء نافذة المحادثة العائمة.</string>
     <string name="output_hint_both">عرض الردود في النافذة العائمة والإشعارات معاً.</string>
     <string name="output_hint_none">إيقاف نافذة المحادثة العائمة وإشعارات الردود بالكامل.</string>
-    <string name="output_hint_notif_perm">اسمح بصلاحية الإشعارات حتى يتمكن PhoneDive من إظهار إشعارات الردود.</string>
+    <string name="output_hint_notif_perm">اسمح بصلاحية الإشعارات حتى يتمكن نوفا من إظهار إشعارات الردود.</string>
     <string name="switch_mute_ai_voice">إيقاف صوت الذكاء الاصطناعي (صامت)</string>
     <string name="hint_mute_ai_voice">يكتم صوت المساعد بالكامل (القراءة الصوتية، الصوت المباشر، وتنبيهات التأكيد) حتى لا يتحدث تلقائياً.</string>
     <string name="tts_muted_note">صوت الذكاء الاصطناعي مكتوم بالأعلى. أوقفه لإعادة تفعيل الردود الصوتية.</string>
@@ -501,6 +501,13 @@
 
     <!-- One-time Follow Developer Banner -->
     <string name="follow_banner_title">من تطوير عمر التميمي</string>
-    <string name="follow_banner_desc">تابع @omartamimi.ai على إنستغرام لتحديثات PhoneDive وأدوات الذكاء الاصطناعي الجديدة.</string>
+    <string name="follow_banner_desc">تابع @omartamimi.ai على إنستغرام لتحديثات نوفا وأدوات الذكاء الاصطناعي الجديدة.</string>
     <string name="follow_banner_cta">تابع @omartamimi.ai</string>
+
+    <!-- Nova orb & fork credits -->
+    <string name="nova_orb_hint">اتكلم مع نوفا</string>
+    <string name="about_fork_title">مبني على PhoneDive</string>
+    <string name="about_fork_body">نوفا نسخة معدّلة من PhoneDive من صناعة عمر التميمي (omartamimi.com و github.com/tamtom/phonedive)، مستخدمة تحت رخصة GNU GPLv3 وشروط الإسناد في المادة 7(ب). حقوق المؤلف الأصلية وشاشة الرخصة دي بتبان زي ما هي.</string>
+    <string name="about_orb_title">مكوّن الكرة الصوتية</string>
+    <string name="about_orb_body">الكرة الصوتية المتحركة مأخوذة من VoiceOrb لـ Mark Chu (github.com/Mark-Chu-19/voice-orb-android) تحت رخصة MIT.</string>
 </resources>
