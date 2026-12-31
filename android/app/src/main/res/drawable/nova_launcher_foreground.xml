@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Soft aura around the orb -->
+    <path android:pathData="M54,54m-34,0a34,34 0 1,0 68,0a34,34 0 1,0 -68,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="54"
+                android:gradientRadius="34">
+                <item android:offset="0.42" android:color="#5C3B82F6" />
+                <item android:offset="1" android:color="#003B82F6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- The orb: bright core fading to deep blue -->
+    <path android:pathData="M54,54m-27,0a27,27 0 1,0 54,0a27,27 0 1,0 -54,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="46"
+                android:centerY="44"
+                android:gradientRadius="36">
+                <item android:offset="0" android:color="#FFF4FDFF" />
+                <item android:offset="0.32" android:color="#FF9BD9FF" />
+                <item android:offset="0.68" android:color="#FF2F7BFF" />
+                <item android:offset="1" android:color="#FF14337A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
