@@ -197,7 +197,9 @@ class Prefs(context: Context) {
     val skydiveSignedIn: Boolean get() = !skydiveAccessToken.isNullOrBlank()
 
     val hasActiveCredentials: Boolean
-        get() = when (provider) {
+        // Debug builds only: the emulator test run sets emulator_test_mode so a session can start
+        // without a real key. Release builds never see this flag (BuildConfig.DEBUG is false).
+        get() = if (BuildConfig.DEBUG && sp.getBoolean("emulator_test_mode", false)) true else when (provider) {
             "skydive" -> skydiveSignedIn
             "gemini_live", "gemini_flash" -> !geminiKey.isNullOrBlank()
             "openai_realtime" -> !openaiKey.isNullOrBlank()
