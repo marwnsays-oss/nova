@@ -42,6 +42,14 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Write the debug test prefs
+        run: |
+          printf '%s\n' \
+            '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>' \
+            '<map>' \
+            '    <boolean name="emulator_test_mode" value="true" />' \
+            '</map>' > "$GITHUB_WORKSPACE/android/ci-preferences.xml"
+
       - name: Install on an emulator and capture screenshots
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -57,20 +65,27 @@ jobs:
             adb shell pm grant app.nova android.permission.POST_NOTIFICATIONS || true
             adb shell settings put secure enabled_accessibility_services app.nova/app.phonedive.AgentService || true
             adb shell settings put secure accessibility_enabled 1 || true
+            adb shell am force-stop app.nova
+            adb push android/ci-preferences.xml /data/local/tmp/phonedive.xml
+            adb shell "run-as app.nova mkdir -p shared_prefs" || true
+            adb shell "run-as app.nova cp /data/local/tmp/phonedive.xml shared_prefs/phonedive.xml" || true
+            adb shell "run-as app.nova cat shared_prefs/phonedive.xml" || true
+            mkdir -p shots
             adb shell am start -n app.nova/app.phonedive.MainActivity
             sleep 12
-            mkdir -p shots
-            adb exec-out screencap -p > shots/01-idle.png
-            adb shell wm size
-            adb shell input tap 540 1150
+            adb exec-out screencap -p > shots/01-hub.png
+            adb shell am broadcast -a app.phonedive.WIDGET_TAP -n app.nova/app.phonedive.PhoneDiveWidget || true
             sleep 4
-            adb exec-out screencap -p > shots/02-after-tap.png
-            sleep 8
-            adb exec-out screencap -p > shots/03-listening.png
-            adb logcat -d -s Nova:* PhoneDive:* AgentService:* | tail -60 || true
-            adb shell input tap 985 165
+            adb exec-out screencap -p > shots/02-orb-start.png
+            sleep 5
+            adb exec-out screencap -p > shots/03-orb-listening.png
+            adb shell input tap 540 1500 || true
+            sleep 3
+            adb exec-out screencap -p > shots/04-tap-centre.png
             sleep 4
-            adb exec-out screencap -p > shots/04-settings.png
+            adb exec-out screencap -p > shots/05-later.png
+            adb shell dumpsys window windows | grep -i -E "overlay|nova" | head -20 || true
+            adb logcat -d | grep -i -E "session started|AgentService|SessionFault|nova" | tail -40 || true
             adb shell am force-stop app.nova || true
 
       - name: Upload screenshots
