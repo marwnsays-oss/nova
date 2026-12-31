@@ -102,6 +102,7 @@ class Overlay(private val svc: AgentService) {
     fun show() {
         if (shown) return
         shown = true
+        NovaOrbPainter.prime(svc)
         dismissEndPill()
         canvasView.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         pill.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
