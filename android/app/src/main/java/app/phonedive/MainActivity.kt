@@ -140,38 +140,6 @@ class MainActivity : Activity() {
     private lateinit var advancedToggle: TextView
     private var showingSettings = false
 
-    // ---- Nova home: the orb is the whole screen ----
-    private var novaHome: View? = null
-    private var novaOrb: NovaOrbView? = null
-    private var novaStatus: TextView? = null
-    private var novaReply: TextView? = null
-    private var novaGear: View? = null
-    private var novaSetupPill: View? = null
-
-    /** Keeps the home orb and its caption in step with the session. */
-    private val novaOrbStateListener: (NovaOrbView.OrbState) -> Unit = { state ->
-        novaOrb?.state = state
-        novaStatus?.text = getString(
-            when (state) {
-                NovaOrbView.OrbState.IDLE -> R.string.nova_status_idle
-                NovaOrbView.OrbState.LISTENING -> R.string.state_listening
-                NovaOrbView.OrbState.THINKING -> R.string.state_thinking
-                NovaOrbView.OrbState.SPEAKING -> R.string.nova_status_speaking
-            }
-        )
-    }
-
-    /** Microphone energy straight into the orb, so it ripples while the user talks. */
-    private val novaOrbLevelListener: (Float) -> Unit = { level -> novaOrb?.inputLevel = level }
-
-    /** The assistant's answer, shown under the orb. */
-    private val novaReplyListener: (String) -> Unit = { text ->
-        novaReply?.let { view ->
-            view.text = text
-            view.animate().alpha(1f).setDuration(180L).start()
-        }
-    }
-
     private var showingAbout = false
     private var pendingStartAfterMicGrant = false
     private var micBlocked = false
@@ -439,7 +407,8 @@ class MainActivity : Activity() {
         dock.addView(privacyLine)
 
         cockpitPage.addView(cockpitMain)
-        // Nova's home screen is the orb (see buildNovaHome); the old cockpit is built but never shown.
+        // The hero sits in the middle of the free space on a tall screen.
+        root.addView(cockpitPage, LinearLayout.LayoutParams(-1, 0, 1f))
 
         // ==================== PAGE 2: SETTINGS (ALL CONFIG, KEYS, VOICE, PERMISSIONS) ====================
         settingsPage = LinearLayout(this).apply {
@@ -827,11 +796,11 @@ class MainActivity : Activity() {
             clipToPadding = false
             addView(root)
         }
-        // Only settings and about live in this frame; the old dock is never shown.
         val frame = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = skyDrawable
             addView(pageScroll, LinearLayout.LayoutParams(-1, 0, 1f))
+            addView(dock, LinearLayout.LayoutParams(-1, -2))
         }
         frame.setOnApplyWindowInsetsListener { v, insets ->
             val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
@@ -840,100 +809,9 @@ class MainActivity : Activity() {
             v.setPadding(0, bars.top, 0, maxOf(bars.bottom, keyboard))
             insets
         }
-        val home = buildNovaHome()
-        val shell = FrameLayout(this).apply {
-            addView(home, FrameLayout.LayoutParams(-1, -1))
-            addView(frame, FrameLayout.LayoutParams(-1, -1))
-        }
-        novaHome = home
-        setContentView(shell)
+        setContentView(frame)
+
         setSettingsVisible(showingSettings, sync = false)
-    }
-
-    /**
-     * Nova's home screen: a dark sky, one big orb in the middle, the reply underneath and a gear
-     * in the corner. Nothing else from the old hub is on screen.
-     */
-    private fun buildNovaHome(): FrameLayout {
-        val screen = FrameLayout(this).apply {
-            background = GradientDrawable(
-                GradientDrawable.Orientation.TOP_BOTTOM,
-                intArrayOf(0xFF05070D.toInt(), 0xFF101A2C.toInt(), 0xFF070B14.toInt()),
-            )
-        }
-
-        val column = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setPadding(dp(20f), dp(20f), dp(20f), dp(20f))
-        }
-
-        val orb = NovaOrbView(this).apply {
-            setColors(0xFF2F7BFF.toInt(), 0xFF3B82F6.toInt(), 0xFF7FD0FF.toInt())
-            contentDescription = getString(R.string.nova_orb_hint)
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
-            setOnClickListener { handleStartOrStopTap() }
-        }
-        novaOrb = orb
-        val orbSide = minOf(resources.displayMetrics.widthPixels, resources.displayMetrics.heightPixels) * 0.92f
-        column.addView(orb, LinearLayout.LayoutParams(orbSide.toInt(), orbSide.toInt()))
-
-        novaStatus = TextView(this).apply {
-            text = getString(R.string.nova_status_idle)
-            textSize = 14f
-            letterSpacing = 0.06f
-            gravity = Gravity.CENTER
-            setTextColor(0xFF9FB4D0.toInt())
-        }
-        column.addView(novaStatus, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(2f) })
-
-        novaReply = TextView(this).apply {
-            textSize = 18f
-            gravity = Gravity.CENTER
-            setTextColor(0xFFF2F7FF.toInt())
-            setLineSpacing(dp(4f).toFloat(), 1f)
-            maxLines = 6
-            alpha = 0f
-        }
-        column.addView(novaReply, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(14f) })
-
-        screen.addView(column, FrameLayout.LayoutParams(-1, -1))
-
-        novaGear = iconView(R.drawable.ic_settings, 0xFFE6F0FF.toInt()).apply {
-            contentDescription = getString(R.string.action_settings)
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
-            setPadding(dp(11f), dp(11f), dp(11f), dp(11f))
-            background = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(0x1FFFFFFF)
-                setStroke(dp(1f), 0x33FFFFFF)
-            }
-            setOnClickListener { setSettingsVisible(true) }
-        }
-        screen.addView(
-            novaGear,
-            FrameLayout.LayoutParams(dp(44f), dp(44f), Gravity.TOP or Gravity.END).apply {
-                topMargin = dp(40f)
-                marginEnd = dp(18f)
-            },
-        )
-
-        novaSetupPill = TextView(this).apply {
-            text = getString(R.string.nova_setup_needed)
-            textSize = 13f
-            setTypeface(typeface, Typeface.BOLD)
-            setTextColor(0xFF0A1120.toInt())
-            gravity = Gravity.CENTER
-            setPadding(dp(18f), dp(10f), dp(18f), dp(10f))
-            background = GradientDrawable().apply { cornerRadius = dp(999f).toFloat(); setColor(0xFF8FD4FF.toInt()) }
-            visibility = View.GONE
-            setOnClickListener { setSettingsVisible(true) }
-        }
-        screen.addView(
-            novaSetupPill,
-            FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(36f) },
-        )
-        return screen
     }
 
     private fun buildAboutPage(isRtl: Boolean): LinearLayout {
@@ -1053,8 +931,6 @@ class MainActivity : Activity() {
         showingSettings = show
         if (!show) showingAbout = false
         skyDrawable.setCalmMode(show)
-        novaHome?.visibility = if (show) View.GONE else View.VISIBLE
-        novaGear?.visibility = if (show) View.GONE else View.VISIBLE
         cockpitPage.visibility = if (show) View.GONE else View.VISIBLE
         settingsPage.visibility = if (show && !showingAbout) View.VISIBLE else View.GONE
         aboutPage.visibility = if (show && showingAbout) View.VISIBLE else View.GONE
@@ -1233,9 +1109,6 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         AgentService.onStateChanged = { runOnUiThread { refresh() } }
-        NovaOrbHost.addStateListener(novaOrbStateListener)
-        NovaOrbHost.addLevelListener(novaOrbLevelListener)
-        NovaOrbHost.addReplyListener(novaReplyListener)
         memory.load()
         continueRestriction()
         refresh()
@@ -1244,9 +1117,6 @@ class MainActivity : Activity() {
 
     override fun onPause() {
         AgentService.onStateChanged = null
-        NovaOrbHost.removeStateListener(novaOrbStateListener)
-        NovaOrbHost.removeLevelListener(novaOrbLevelListener)
-        NovaOrbHost.removeReplyListener(novaReplyListener)
         super.onPause()
     }
 
@@ -1276,9 +1146,6 @@ class MainActivity : Activity() {
         })
         // "Ready" is already the headline, so the pill shows only the other states.
         statusPill.visibility = if (on || setupRequired(access, mic)) View.VISIBLE else View.GONE
-
-        novaSetupPill?.visibility =
-            if (!on || !mic || !prefs.hasActiveCredentials) View.VISIBLE else View.GONE
 
         heroCloud.live = on
         heroCloud.alert = AgentService.lastFault != null
