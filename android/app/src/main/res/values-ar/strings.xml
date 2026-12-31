@@ -510,4 +510,7 @@
     <string name="about_fork_body">نوفا نسخة معدّلة من PhoneDive من صناعة عمر التميمي (omartamimi.com و github.com/tamtom/phonedive)، مستخدمة تحت رخصة GNU GPLv3 وشروط الإسناد في المادة 7(ب). حقوق المؤلف الأصلية وشاشة الرخصة دي بتبان زي ما هي.</string>
     <string name="about_orb_title">مكوّن الكرة الصوتية</string>
     <string name="about_orb_body">الكرة الصوتية المتحركة مأخوذة من VoiceOrb لـ Mark Chu (github.com/Mark-Chu-19/voice-orb-android) تحت رخصة MIT.</string>
+    <string name="nova_status_idle">اضغط على الكرة واتكلم</string>
+    <string name="nova_status_speaking">بتتكلم</string>
+    <string name="nova_setup_needed">كمّل الإعداد</string>
 </resources>
