@@ -17,6 +17,7 @@ object NovaOrbHost {
     private val main = Handler(Looper.getMainLooper())
     private val stateListeners = CopyOnWriteArrayList<(NovaOrbView.OrbState) -> Unit>()
     private val levelListeners = CopyOnWriteArrayList<(Float) -> Unit>()
+    private val replyListeners = CopyOnWriteArrayList<(String) -> Unit>()
 
     @Volatile private var agentState: AgentState = AgentState.IDLE
     @Volatile private var speaking = false
@@ -49,6 +50,19 @@ object NovaOrbHost {
             speaking = false
         }
         publishState()
+    }
+
+    /** The assistant's answer text, so the home screen can show what Nova said. */
+    fun onReply(text: String) {
+        main.post { replyListeners.forEach { it(text) } }
+    }
+
+    fun addReplyListener(listener: (String) -> Unit) {
+        replyListeners.addIfAbsent(listener)
+    }
+
+    fun removeReplyListener(listener: (String) -> Unit) {
+        replyListeners.remove(listener)
     }
 
     /** Called from TtsEngine when Nova starts or stops talking. */
