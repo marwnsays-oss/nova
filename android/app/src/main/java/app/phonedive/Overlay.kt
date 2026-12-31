@@ -125,9 +125,9 @@ class Overlay(private val svc: AgentService) {
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
             PixelFormat.TRANSLUCENT,
         ).apply {
-            gravity = Gravity.TOP or Gravity.END
-            x = dp(2f).toInt()
-            y = (h * 0.62f).toInt()
+            gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
+            x = 0
+            y = dp(96f).toInt()
             layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
             setFitInsetsTypes(0)
             title = "PhoneDive pill"
@@ -1299,8 +1299,8 @@ class Overlay(private val svc: AgentService) {
     private companion object {
         const val PILL_H = 44f
         /** The floating orb's touch window, and the radius drawn inside it. */
-        const val ORB_SIZE_DP = 88f
-        const val ORB_RADIUS_DP = 30f
+        const val ORB_SIZE_DP = 72f
+        const val ORB_RADIUS_DP = 23f
         const val ANIM_MS = 240L
         const val MIN_DWELL_MS = 280L
         const val CURSOR_W_DP = 40f
