@@ -1,4 +1,5 @@
 name: Emulator screenshots
+# rerun marker: 2026-12-31 19:47
 
 on:
   workflow_dispatch:
